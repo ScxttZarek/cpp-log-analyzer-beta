@@ -1,0 +1,14 @@
+name: Testes Beta
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Executar testes
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror main.cpp -o log-analyzer
+          ./log-analyzer --self-test
+          ./log-analyzer exemplo.log
